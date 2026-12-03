@@ -254,10 +254,13 @@ public abstract class URRideableDragonEntity<T extends URRideableDragonEntity<T>
     }
 
     @Override
-    public boolean isLocalInstanceAuthoritative() { //accessed via AT, overriden to make server side movement logic work
-        if (hasControllingPassenger()
-                && (getControllingPassenger() instanceof Player player && player.isLocalPlayer() || !level().isClientSide())) return true;
-        return super.isLocalInstanceAuthoritative();
+    public boolean isLocalClientAuthoritative() {
+        return hasControllingPassenger() && (getControllingPassenger() instanceof Player player && player.isLocalPlayer());
+    }
+
+    @Override
+    public boolean isClientAuthoritative() {
+        return false;
     }
 
     @Override
