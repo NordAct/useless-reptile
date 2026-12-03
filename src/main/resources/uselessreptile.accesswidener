@@ -2,7 +2,6 @@ accessWidener	v2 official
 # Entity
 accessible field net/minecraft/world/entity/Entity DATA_CUSTOM_NAME Lnet/minecraft/network/syncher/EntityDataAccessor;
 extendable method net/minecraft/world/entity/TamableAnimal canTeleportTo (Lnet/minecraft/core/BlockPos;)Z
-extendable method net/minecraft/world/entity/Entity isLocalInstanceAuthoritative ()Z
 accessible field net/minecraft/world/entity/Entity passengers Lcom/google/common/collect/ImmutableList;
 accessible field net/minecraft/world/entity/Entity vehicle Lnet/minecraft/world/entity/Entity;
 accessible field net/minecraft/world/entity/Entity boardingCooldown I
