@@ -897,7 +897,6 @@ public abstract class URDragonEntity extends TamableAnimal implements BRAnimated
                     spawnAtLocation(world, itemStack);
                 }
             }
-
         }
     }
 
@@ -1040,6 +1039,7 @@ public abstract class URDragonEntity extends TamableAnimal implements BRAnimated
             if (sound != null) level().playSound(this, getX(), getY(), getZ(), sound, getSoundSource());
         }
         DragonOnItemConsumedEvent.EVENT.invoker().onItemConsumed(offering, original, itemStack, hand);
+        ate();
         return itemStack;
     }
 
