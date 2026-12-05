@@ -1,15 +1,16 @@
 package nordmods.uselessreptile.client.init;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import nordmods.uselessreptile.UselessReptile;
 
-public class URRenderPipelines {
-    public static final RenderPipeline GUI_SHOCK_OVERLAY = RenderPipelines.register(
+public class URGuiPipeline {
+    public static final GuiPipeline GUI_SHOCK_OVERLAY = GuiPipeline.of( () ->
             RenderPipeline
-                    .builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
+                    .builder(RenderPipelines.GLOBALS_SNIPPET)
                     .withLocation(UselessReptile.id("pipeline/gui_shock_overlay"))
                     .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
                     .build()

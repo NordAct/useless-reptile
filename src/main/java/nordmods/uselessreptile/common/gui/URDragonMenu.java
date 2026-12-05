@@ -42,7 +42,13 @@ public class URDragonMenu extends AbstractContainerMenu {
                 int column = i / 3;
                 int row = i % 3;
                 int offset = inventory.hasHelmet || inventory.hasChestplate || inventory.hasTailArmor ? 2 : 1;
-                addSlot(new Slot(inventory, DragonInventory.INVENTORY_START_INDEX + i, EDGE_OFFSET+ ENTITY_WINDOW_SIDE + SLOT_SIDE *offset+ SLOT_SIDE *column, SLOT_SIDE + SLOT_SIDE *row));
+                addSlot(new Slot(
+                        inventory,
+                        DragonInventory.INVENTORY_START_INDEX + i,
+                        EDGE_OFFSET + ENTITY_WINDOW_SIDE + SLOT_SIDE * offset + SLOT_SIDE * column,
+                        SLOT_SIDE + SLOT_SIDE * row,
+                        Slot.Section.CONTAINER
+                ));
             }
         }
 
@@ -84,7 +90,7 @@ public class URDragonMenu extends AbstractContainerMenu {
 
     public static class DragonEquipmentSlot extends Slot {
         public DragonEquipmentSlot(DragonInventory inventory, int index, int x, int y) {
-            super(inventory, index, x, y);
+            super(inventory, index, x, y, Section.EQUIPMENT);
         }
 
         @Override

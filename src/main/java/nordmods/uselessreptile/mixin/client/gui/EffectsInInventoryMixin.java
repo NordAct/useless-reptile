@@ -19,7 +19,7 @@ import java.util.List;
 public abstract class EffectsInInventoryMixin {
     /// Removes shock effect from displayed status effect list
     @Inject(method = "extractEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;getFont()Lnet/minecraft/client/gui/Font;"))
-    private void yeetShockEffect(GuiGraphicsExtractor guiGraphics, Collection<MobEffectInstance> collection, int i, int j, int k, int l, int m, CallbackInfo ci, @Local LocalRef<Collection<MobEffectInstance>> localRef) {
+    private void yeetShockEffect(GuiGraphicsExtractor graphics, Collection<MobEffectInstance> activeEffects, int x0, int yStep, int maxWidth, CallbackInfo ci, @Local LocalRef<Collection<MobEffectInstance>> localRef) {
         List<MobEffectInstance> copy = new ArrayList<>(List.copyOf(localRef.get()));
         copy.removeIf(statusEffectInstance -> statusEffectInstance.getEffect().equals(URMobEffects.SHOCK));
         localRef.set(copy);

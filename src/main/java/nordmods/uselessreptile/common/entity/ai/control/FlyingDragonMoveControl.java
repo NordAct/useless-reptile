@@ -49,7 +49,7 @@ public class FlyingDragonMoveControl<T extends URDragonEntity & FlyingDragon> ex
         if (Double.isNaN(entity.getDeltaMovement().y)) entity.setDeltaMovement(entity.getDeltaMovement().x, 0, entity.getDeltaMovement().z);
         float accelerationModifier = Math.max(entity.getAccelerationModifier() , 0.25f);
         entity.setMovingBackwards(false);
-        float verticalAccelerationModifier = Mth.clamp(accelerationModifier, 0.25f, 1.5f);
+        float verticalAccelerationModifier = Math.clamp(accelerationModifier, 0.25f, 1.5f);
         float speed = getMovementSpeed(accelerationModifier);
 
         if (!isRotatedTowards) {

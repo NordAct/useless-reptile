@@ -7,13 +7,14 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -30,9 +31,9 @@ import nordmods.uselessreptile.common.entity.ai.navigation.MagmamuncherNavigatio
 import nordmods.uselessreptile.common.entity.base.HeadMountDragon;
 import nordmods.uselessreptile.common.entity.base.URDragonEntity;
 import nordmods.uselessreptile.common.entity.misc.DragonInventory;
+import nordmods.uselessreptile.common.entity.misc.URDragonAnimationController;
 import nordmods.uselessreptile.common.init.URBlocks;
 import nordmods.uselessreptile.common.init.URDragonVariantTypes;
-import nordmods.uselessreptile.common.entity.misc.URDragonAnimationController;
 import org.jspecify.annotations.NonNull;
 
 public class Magmamuncher extends URDragonEntity implements HeadMountDragon {
@@ -153,6 +154,7 @@ public class Magmamuncher extends URDragonEntity implements HeadMountDragon {
     private void checkIfEatingMagma() {
         if (isEatingMagma()) {
             BlockPos pos = getMagmaBlockPos();
+            BlockSoundSet netherrack = registryAccess().get(BlockSoundSets.NETHERRACK).orElseThrow().value();
             if (!level().isClientSide() &&
                     (level().getBlockState(pos).getBlock() != Blocks.MAGMA_BLOCK
                             || Vec3.atCenterOf(pos).distanceToSqr(position()) >= DISTANCE_TO_EAT_SQUARED)) {
@@ -162,11 +164,11 @@ public class Magmamuncher extends URDragonEntity implements HeadMountDragon {
                 eatMagmaCooldown = Magmamuncher.EAT_MAGMA_COOLDOWN_AVERAGE + getRandom().nextIntBetweenInclusive(-20 * 10, 20 * 10);
                 eatingMagmaProgress = 0;
                 level().setBlockAndUpdate(pos, URBlocks.DEPLETED_MAGMA.defaultBlockState());
-                level().playLocalSound(pos.getX() + 0.5f, pos.getY(), pos.getZ() + 0.5f, SoundEvents.NETHERRACK_BREAK, getSoundSource(), 1, 1, true);
+                level().playLocalSound(pos.getX() + 0.5f, pos.getY(), pos.getZ() + 0.5f, netherrack.breakSound().orElseThrow().value(), getSoundSource(), 1, 1, true);
                 dropFromGiftLootTable((ServerLevel) level(), MAGMA_EATEN_TABLE, this::spawnAtLocation);
             } else if (level().isClientSide() && tickCount % 10 == 0) {
                 level().addDestroyBlockEffect(pos, Blocks.MAGMA_BLOCK.defaultBlockState());
-                level().playLocalSound(pos.getX() + 0.5f, pos.getY(), pos.getZ() + 0.5f, SoundEvents.NETHERRACK_HIT, getSoundSource(), 1, 1, true);
+                level().playLocalSound(pos.getX() + 0.5f, pos.getY(), pos.getZ() + 0.5f, netherrack.hitSound().orElseThrow().value(), getSoundSource(), 1, 1, true);
             }
         } else {
             eatingMagmaProgress = 0;

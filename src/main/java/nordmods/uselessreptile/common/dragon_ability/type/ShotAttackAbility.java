@@ -72,11 +72,7 @@ public class ShotAttackAbility extends TriggerableAbility {
         Vec3 rot = getRot(entity);
         Vec3 pos = getPos(entity);
         if (entity.getControllingPassenger() == null && anchorPoint != AnchorPoint.EYES) { //gotta cheat a bit here, otherwise accuracy sucks
-            rot = new Vec3(
-                    entity.getLookControl().getWantedX(),
-                    entity.getLookControl().getWantedY(),
-                    entity.getLookControl().getWantedZ()
-            ).subtract(pos).normalize();
+            rot = entity.getLookControl().getWantedPosition().subtract(pos).normalize();
         }
         for (int i = 0; i < count; i++) {
             Projectile projectile = createProjectile(level);

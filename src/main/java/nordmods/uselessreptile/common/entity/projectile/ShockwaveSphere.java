@@ -4,7 +4,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -126,8 +125,8 @@ public class ShockwaveSphere extends Projectile implements ProjectileDamageHelpe
             double lengthMod = currentRadius / vec3d.length();
             target.addDeltaMovement(vec3d.normalize().scale(power * lengthMod * exposure));
             if (target instanceof LivingEntity livingEntity && livingEntity.level() instanceof ServerLevel world) {
-                livingEntity.addEffect(new MobEffectInstance(URMobEffects.SHOCK, (int) (100 * Mth.clamp(lengthMod, 1, 2) * exposure), 0, false, false), getOwner());
-                livingEntity.hurtServer(world, damageSources().source(DamageTypes.LIGHTNING_BOLT, getOwner()), (float) (getResultingDamage() * Mth.clamp(lengthMod, 1, 2)));
+                livingEntity.addEffect(new MobEffectInstance(URMobEffects.SHOCK, (int) (100 * Math.clamp(lengthMod, 1, 2) * exposure), 0, false, false), getOwner());
+                livingEntity.hurtServer(world, damageSources().source(DamageTypes.LIGHTNING_BOLT, getOwner()), (float) (getResultingDamage() * Math.clamp(lengthMod, 1, 2)));
             }
         }
         if (!(target instanceof Projectile)) affected.add(target);

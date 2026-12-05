@@ -51,7 +51,7 @@ public class ShockwaveSphereRenderer extends BREntityRenderer<ShockwaveSphere, S
         matrixStack.pushPose();
         matrixStack.rotate(Axis.YP.rotationDegrees(state.alpha / 2f * 180f));
         matrixStack.scale(state.radius);
-        submitBRModel(state.copyWithStuff(Mth.clamp(state.alpha, 0, 1), state.radius), matrixStack, commandQueue, cameraRenderState);
+        submitBRModel(state.copyWithStuff(Math.clamp(state.alpha, 0, 1), state.radius), matrixStack, commandQueue, cameraRenderState);
         matrixStack.popPose();
 
         matrixStack.pushPose();
@@ -69,7 +69,7 @@ public class ShockwaveSphereRenderer extends BREntityRenderer<ShockwaveSphere, S
     public void extractRenderState(@NonNull ShockwaveSphere entity, @NonNull ShockwaveSpereEntityRenderState state, float tickDelta) {
         super.extractRenderState(entity, state, tickDelta);
         state.radius = Mth.lerp(tickDelta, entity.getPrevRadius(), entity.getCurrentRadius());
-        float alpha = Mth.clamp(1f - (state.ageInTicks < 3 ? 0 : state.radius / entity.getMaxRadius()), 0f, 1f);
+        float alpha = Math.clamp(1f - (state.ageInTicks < 3 ? 0 : state.radius / entity.getMaxRadius()), 0f, 1f);
         state.alpha = Mth.lerp(tickDelta, entity.prevAlpha, alpha);
         entity.prevAlpha = state.alpha;
         state.color = entity.getColor();

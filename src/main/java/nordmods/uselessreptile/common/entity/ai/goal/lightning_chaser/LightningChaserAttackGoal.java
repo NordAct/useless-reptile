@@ -1,6 +1,6 @@
 package nordmods.uselessreptile.common.entity.ai.goal.lightning_chaser;
 
-import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -61,7 +61,7 @@ public class LightningChaserAttackGoal extends DragonAttackGoal {
                     || mob.getLastAttacker() instanceof Mob attacker && attacker.isWithinMeleeAttackRange(mob)) {
                 if (!mob.isFlying()) { //try jump/back off
                     mob.forceFlightNextTick();
-                    Vec3 vec3d = mob.calculateViewVector(Mth.clamp(-mob.getXRot(), -10, 10), mob.getYRot() - 180);
+                    Vec3 vec3d = Entity.calculateViewVector(Math.clamp(-mob.getXRot(), -10, 10), mob.getYRot() - 180);
                     mob.push(vec3d.scale(2));
                 } else {
                     getMoveControl().forceFlyUp();

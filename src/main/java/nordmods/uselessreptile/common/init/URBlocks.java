@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -26,7 +26,7 @@ public class URBlocks {
                     .randomTicks()
                     .requiresCorrectToolForDrops()
                     .strength(0.4f)
-                    .sound(SoundType.NETHERRACK));
+                    .sound(BlockSoundSets.NETHERRACK));
 
     public static final Block DRAGON_PLACEHOLDER = register(
             "dragon_placeholder",

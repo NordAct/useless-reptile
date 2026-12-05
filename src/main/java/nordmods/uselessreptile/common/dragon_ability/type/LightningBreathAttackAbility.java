@@ -53,11 +53,7 @@ public class LightningBreathAttackAbility extends ShotAttackAbility {
         Vec3 pos = getPos(entity);
 
         if (entity.getControllingPassenger() == null && anchorPoint != AnchorPoint.EYES) {
-            Vec3 rot = new Vec3(
-                    entity.getLookControl().getWantedX(),
-                    entity.getLookControl().getWantedY(),
-                    entity.getLookControl().getWantedZ()
-            ).subtract(pos).normalize();
+            Vec3 rot = entity.getLookControl().getWantedPosition().subtract(pos).normalize();
             Vec2 rad = rot.rotation();
             pitch = rad.x;
             yaw = rad.y;

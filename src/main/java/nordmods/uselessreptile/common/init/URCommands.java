@@ -2,19 +2,22 @@ package nordmods.uselessreptile.common.init;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import com.mojang.datafixers.util.Either;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -26,7 +29,7 @@ import nordmods.uselessreptile.common.dragon_variant.type.DragonVariantType;
 import java.util.*;
 
 public class URCommands {
-    private static final LiteralArgumentBuilder<CommandSourceStack> PREFIX = Commands.literal(UselessReptile.MODID).requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+    private static final LiteralArgumentBuilder<CommandSourceStack> PREFIX = Commands.literal(UselessReptile.MODID).requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
     private static final DynamicCommandExceptionType ERROR_INVALID_DRAGON_ID = new DynamicCommandExceptionType(
             value -> Component.translatableEscape("command.uselessreptile.invalid_dragon_id", value)
     );
@@ -44,10 +47,17 @@ public class URCommands {
                             .executes(context -> listAvailableVariants(BlockPos.containing(context.getSource().getPosition()), context.getSource().getLevel(), context.getSource()))
                             .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                     .executes(context -> listAvailableVariants(BlockPosArgument.getBlockPos(context, "pos"), context.getSource().getLevel(), context.getSource()))
-                                    .then(Commands.argument("dragon id", ResourceKeyArgument.key(URResourceKeys.DRAGON_VARIANT_TYPE))
+                                    .then(Commands.argument("dragon id", ResourceOrTagArgument.resourceOrTag(URResourceKeys.DRAGON_VARIANT_TYPE))
                                             .executes(context -> {
-                                                ResourceKey<DragonVariantType<?>> key = ResourceKeyArgument.getRegistryKey(context, "dragon id", URResourceKeys.DRAGON_VARIANT_TYPE, ERROR_INVALID_DRAGON_ID);
-                                                return listAvailableVariantsForType(URRegistries.VARIANT_TYPE.get(key).orElseThrow().value(), BlockPosArgument.getBlockPos(context, "pos"), context.getSource().getLevel(), context.getSource());
+                                                BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");
+                                                ResourceOrTagArgument.Result<DragonVariantType<?>> result = ResourceOrTagArgument.getResourceOrTag(context, "dragon id", URResourceKeys.DRAGON_VARIANT_TYPE);
+                                                HolderSet<DragonVariantType<?>> variants = Either.unwrap(result.unwrap().mapLeft(HolderSet::direct));
+                                                int i = 1;
+                                                for (Holder<DragonVariantType<?>> variant : variants) {
+                                                    int temp = listAvailableVariantsForType(variant.value(), pos, context.getSource().getLevel(), context.getSource());
+                                                    if (temp < i) i = temp;
+                                                }
+                                                return i;
                                             })
                                     )
                             )

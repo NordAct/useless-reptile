@@ -400,7 +400,7 @@ public abstract class URRideableDragonEntity<T extends URRideableDragonEntity<T>
     protected void setRotation(Player rider) {
         Vec3 targetRot = calculateViewVector(Math.clamp(rider.getXRot(), -89.9f, 89.9f), rider.yHeadRot).multiply(10000, 10000, 10000).add(rider.getX(), getEyeY(), rider.getZ());
         getLookControl().setLookAt(targetRot);
-        setXRot(Mth.clamp(rider.getXRot(), -getMaxHeadXRot(), getMaxHeadXRot()));
+        setXRot(Math.clamp(rider.getXRot(), -getMaxHeadXRot(), getMaxHeadXRot()));
         if (!freeLook()) getBodyRotationControl().setRotationTarget(targetRot);
     }
 

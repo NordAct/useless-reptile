@@ -140,22 +140,20 @@ public class VariantChangingOrbScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractBackground(context, mouseX, mouseY, delta);
+    public void extractBackground(@NonNull GuiGraphicsExtractor context) {
+        super.extractBackground(context);
         extractFakeDragon(
                 context,
                 0, 0,
-                width, height - 40,
-                mouseX,
-                mouseY
+                width, height - 40
         );
 
-        nextVariant.extractRenderState(context, mouseX, mouseY, delta);
-        previousVariant.extractRenderState(context, mouseX, mouseY, delta);
-        nextType.extractRenderState(context, mouseX, mouseY, delta);
-        previousType.extractRenderState(context, mouseX, mouseY, delta);
-        accept.extractRenderState(context, mouseX, mouseY, delta);
-        cancel.extractRenderState(context, mouseX, mouseY, delta);
+        nextVariant.extractRenderState(context);
+        previousVariant.extractRenderState(context);
+        nextType.extractRenderState(context);
+        previousType.extractRenderState(context);
+        accept.extractRenderState(context);
+        cancel.extractRenderState(context);
 
         context.centeredText(
                 font,
@@ -182,13 +180,13 @@ public class VariantChangingOrbScreen extends Screen {
         );
     }
 
-    private void extractFakeDragon(GuiGraphicsExtractor context, int x0, int y0, int x1, int y1, float mouseX, float mouseY) {
+    private void extractFakeDragon(GuiGraphicsExtractor context, int x0, int y0, int x1, int y1) {
         if (!ResourceUtil.isResourceReloadFinished) return;
 
         float centerX = (x0 + x1) / 2f;
         float centerY = (y0 + y1) / 2f;
-        float dx = (float)Math.atan((centerX - mouseX) / 40f);
-        float dy = (float)Math.atan((centerY - mouseY) / 40f);
+        float dx = (float)Math.atan((centerX - context.mouseX()) / 40f);
+        float dy = (float)Math.atan((centerY - context.mouseY()) / 40f);
 
 
         LivingEntityRenderState state = fakeDragon.createDragonRenderState();

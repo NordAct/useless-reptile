@@ -1,13 +1,15 @@
 package nordmods.uselessreptile.common.entity.ai.control;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
+import net.minecraft.world.phys.Vec3;
 import nordmods.uselessreptile.common.entity.base.URDragonEntity;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
-public class WrappedDragonLookControl<T extends URDragonEntity> extends LookControl {
+//todo redo with consideration of LookControl interface
+public class WrappedDragonLookControl<T extends URDragonEntity> extends StandardLookControl {
     private final DragonLookControl<T> dragonLookControl;
     public WrappedDragonLookControl(DragonLookControl<T> dragonLookControl) {
         super(dragonLookControl.getDragon());
@@ -21,6 +23,15 @@ public class WrappedDragonLookControl<T extends URDragonEntity> extends LookCont
 
     public boolean isLookingAtTarget() {
         return dragonLookControl.isLookingAtTarget();
+    }
+
+    @Override
+    public Vec3 getWantedPosition() {
+        return new Vec3(
+                dragonLookControl.getWantedX(),
+                dragonLookControl.getWantedY(),
+                dragonLookControl.getWantedZ()
+        );
     }
 
     public boolean canLookAtTarget() {
@@ -59,26 +70,6 @@ public class WrappedDragonLookControl<T extends URDragonEntity> extends LookCont
     @Override
     public @NonNull Optional<Float> getYRotD() {
         return dragonLookControl.getYRotD();
-    }
-
-    @Override
-    protected @NonNull Optional<Float> getXRotD() {
-        return dragonLookControl.getXRotD();
-    }
-
-    @Override
-    public double getWantedX() {
-        return dragonLookControl.getWantedX();
-    }
-
-    @Override
-    public double getWantedY() {
-        return dragonLookControl.getWantedY();
-    }
-
-    @Override
-    public double getWantedZ() {
-        return dragonLookControl.getWantedZ();
     }
 
     public DragonLookControl<T> getLookControl() {

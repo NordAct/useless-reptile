@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import net.minecraft.client.CameraType;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -13,7 +12,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import nordmods.uselessreptile.client.config.URClientConfig;
-import nordmods.uselessreptile.client.init.URRenderPipelines;
+import nordmods.uselessreptile.client.init.URGuiPipeline;
 import nordmods.uselessreptile.common.entity.base.URRideableDragonEntity;
 import nordmods.uselessreptile.common.init.URMobEffects;
 import org.spongepowered.asm.mixin.Final;
@@ -42,7 +41,7 @@ public abstract class HudMixin {
 
     /// Removes shock effect from displayed status effect list
     @Inject(method = "extractEffects", at = @At(value = "INVOKE", target = "Ljava/util/Collection;isEmpty()Z"))
-    private void yeetShockEffect(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci, @Local LocalRef<Collection<MobEffectInstance>> localRef) {
+    private void yeetShockEffect(GuiGraphicsExtractor graphics, CallbackInfo ci, @Local LocalRef<Collection<MobEffectInstance>> localRef) {
         List<MobEffectInstance> copy = new ArrayList<>(List.copyOf(localRef.get()));
         copy.removeIf(statusEffectInstance -> statusEffectInstance.getEffect().equals(URMobEffects.SHOCK));
         localRef.set(copy);
@@ -50,10 +49,10 @@ public abstract class HudMixin {
 
     /// Renders shock effect overlay
     @Inject(method = "extractCameraOverlays", at = @At("TAIL"))
-    private void renderShockOverlay(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
+    private void renderShockOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (minecraft.player.hasEffect(URMobEffects.SHOCK)) {
-            float strength = Mth.clamp(minecraft.player.getEffect(URMobEffects.SHOCK).getDuration()/100f, 0f, 1f);
-            renderShockOverlay(context, strength, tickCounter.getGameTimeDeltaPartialTick(false));
+            float strength = Math.clamp(minecraft.player.getEffect(URMobEffects.SHOCK).getDuration()/100f, 0f, 1f);
+            renderShockOverlay(graphics, strength, graphics.partialTicks());
             prevStrength = strength;
         } else prevStrength = 1f;
     }
@@ -64,7 +63,7 @@ public abstract class HudMixin {
         int height = context.guiHeight();
 
         context.pose().pushMatrix();
-        float scale = Mth.clamp(1.5f - Mth.lerp(tickDelta, prevStrength, strength), 1f, 2f);
+        float scale = Math.clamp(1.5f - Mth.lerp(tickDelta, prevStrength, strength), 1f, 2f);
         context.pose().translate(width/2f, height/2f);
         context.pose().scale(scale, scale);
         context.pose().translate(-width/2f, -height/2f);
@@ -73,7 +72,7 @@ public abstract class HudMixin {
         float g = 0.82f * strength;
         float b = 0.9f * strength;
         int color = ARGB.colorFromFloat(1.0F, r, g, b);
-        context.blit(URRenderPipelines.GUI_SHOCK_OVERLAY, Hud.NAUSEA_LOCATION, 0, 0, 0, 0, width, height, width, height, color);
+        context.blit(URGuiPipeline.GUI_SHOCK_OVERLAY, Hud.NAUSEA_LOCATION, 0, 0, 0, 0, width, height, width, height, color);
 
         context.pose().popMatrix();
     }

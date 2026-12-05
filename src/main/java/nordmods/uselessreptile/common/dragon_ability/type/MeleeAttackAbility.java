@@ -59,7 +59,7 @@ public class MeleeAttackAbility extends TriggerableAbility {
                     entity,
                     attackBox,
                     target -> !entity.getPassengers().contains(target)
-                            && !target.is(entity)
+                            && target != entity
                             && (target instanceof LivingEntity livingEntity && entity.canAttack(livingEntity) || !(target instanceof LivingEntity))
                             && !target.is(URTags.DRAGON_IMMUNE));
 

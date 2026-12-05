@@ -117,7 +117,7 @@ public class URDragonModelProvider extends FabricDynamicRegistryProvider {
 
     protected static DragonModelData makeRiverPikehorn(String variant, boolean animatedTexture) {
         List<DragonModelData.Sound> sounds = new ArrayList<>();
-        sounds.add(new DragonModelData.Sound("step", SoundEvents.CHICKEN_STEP.value().location(), Optional.of(0.5f), Optional.of(0.8f), Optional.empty()));
+        sounds.add(new DragonModelData.Sound("step", Identifier.withDefaultNamespace("entity.chicken.step"), Optional.of(0.5f), Optional.of(0.8f), Optional.empty()));
         sounds.add(new DragonModelData.Sound("woosh", URSoundEvents.DRAGON_WOOSH.location(), Optional.of(0.7f), Optional.of(1.2f), Optional.empty()));
         sounds.add(new DragonModelData.Sound("flap", SoundEvents.ENDER_DRAGON_FLAP.location(), Optional.empty(), Optional.of(1.2f), Optional.empty()));
         sounds.add(new DragonModelData.Sound("attack", URSoundEvents.PIKEHORN_ATTACK.location(), Optional.empty(), Optional.empty(), Optional.empty()));
@@ -144,7 +144,7 @@ public class URDragonModelProvider extends FabricDynamicRegistryProvider {
 
     protected static DragonModelData makeMagmamuncher(String variant, boolean animatedTexture) {
         List<DragonModelData.Sound> sounds = new ArrayList<>();
-        sounds.add(new DragonModelData.Sound("step", SoundEvents.NETHERRACK_STEP.location(), Optional.of(0.25f), Optional.of(0.8f), Optional.empty()));
+        sounds.add(new DragonModelData.Sound("step", Identifier.withDefaultNamespace("block.netherrack.step"), Optional.of(0.25f), Optional.of(0.8f), Optional.empty()));
         sounds.add(new DragonModelData.Sound("bite", URSoundEvents.MAGMAMUNCHER_BITE.location(), Optional.empty(), Optional.empty(), Optional.empty()));
         sounds.add(new DragonModelData.Sound("idle", URSoundEvents.MAGMAMUNCHER_AMBIENT.location(), Optional.empty(), Optional.empty(), Optional.empty()));
         sounds.add(new DragonModelData.Sound("hurt", URSoundEvents.MAGMAMUNCHER_HURT.location(), Optional.empty(), Optional.empty(), Optional.empty()));

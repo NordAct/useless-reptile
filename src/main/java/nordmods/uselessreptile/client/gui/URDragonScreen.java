@@ -3,10 +3,10 @@ package nordmods.uselessreptile.client.gui;
 import com.mojang.math.Axis;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.network.chat.Component;
@@ -125,59 +125,59 @@ public class URDragonScreen<T extends AbstractContainerMenu> extends AbstractCon
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractBackground(context, mouseX, mouseY, delta);
+    public void extractBackground(@NonNull GuiGraphicsExtractor context) {
+        super.extractBackground(context);
         int centerX = (width - imageWidth) / 2;
         int centerY = (height - imageHeight) / 2;
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, centerX, centerY, 0, 0, imageWidth, imageHeight, 256, 256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, centerX, centerY, 0, 0, imageWidth, imageHeight, 256, 256);
         extractSaddle(context, centerX, centerY);
         extractBanner(context, centerX, centerY);
         extractArmor(context, centerX, centerY);
         extractStorage(context, centerX, centerY);
-        if (entity != null) extractEntity(context, centerX + 26, centerY + 18, centerX + 78, centerY + 70, mouseX, mouseY, entity);
+        if (entity != null) extractEntity(context, centerX + 26, centerY + 18, centerX + 78, centerY + 70, entity);
 
         follow.active = entity.getCurrentOrder() != URDragonEntity.Order.FOLLOW;
         follow.setPosition(centerX - COMMAND_BUTTON_SIZE, centerY + 14);
-        follow.extractRenderState(context, mouseX, mouseY, delta);
+        follow.extractRenderState(context);
 
         stay.active = entity.getCurrentOrder() != URDragonEntity.Order.STAY;
         stay.setPosition(centerX - COMMAND_BUTTON_SIZE, centerY + 14 + COMMAND_BUTTON_SIZE);
-        stay.extractRenderState(context, mouseX, mouseY, delta);
+        stay.extractRenderState(context);
 
         sit.active = entity.getCurrentOrder() != URDragonEntity.Order.SIT;
         sit.setPosition(centerX - COMMAND_BUTTON_SIZE,  centerY + 14 + COMMAND_BUTTON_SIZE * 2);
-        sit.extractRenderState(context, mouseX, mouseY, delta);
+        sit.extractRenderState(context);
 
         Button wander = null;
 
         switch (entity.getWanderRadius()) {
             case BIG -> {
                 wander = wanderFar;
-                wanderFar.visible = true;
-                wanderMedium.visible = false;
-                wanderClose.visible = false;
+                wanderFar.setVisible(true);
+                wanderMedium.setVisible(false);
+                wanderClose.setVisible(false);
             }
             case MEDIUM -> {
                 wander = wanderMedium;
-                wanderFar.visible = false;
-                wanderMedium.visible = true;
-                wanderClose.visible = false;
+                wanderFar.setVisible(false);
+                wanderMedium.setVisible(true);
+                wanderClose.setVisible(false);
             }
             case SMALL -> {
                 wander = wanderClose;
-                wanderFar.visible = false;
-                wanderMedium.visible = false;
-                wanderClose.visible = true;
+                wanderFar.setVisible(false);
+                wanderMedium.setVisible(false);
+                wanderClose.setVisible(true);
             }
         }
 
         wander.active = sit.active;
         wander.setPosition(centerX - COMMAND_BUTTON_SIZE,  centerY + 14 + COMMAND_BUTTON_SIZE * 4);
-        wander.extractRenderState(context, mouseX, mouseY, delta);
+        wander.extractRenderState(context);
 
         unbindInstrument.active = !entity.getBoundedInstrumentSound().isEmpty();
         unbindInstrument.setPosition(centerX - COMMAND_BUTTON_SIZE,  centerY + 14 + COMMAND_BUTTON_SIZE * 5);
-        unbindInstrument.extractRenderState(context, mouseX, mouseY, delta);
+        unbindInstrument.extractRenderState(context);
 
 
     }
@@ -185,7 +185,7 @@ public class URDragonScreen<T extends AbstractContainerMenu> extends AbstractCon
     protected void extractSaddle(GuiGraphicsExtractor context, int x, int y) {
         if (entity.getInventory().hasSaddle)
             context.blit( //saddle
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     TEXTURE,
                     x + 7,
                     y + 35 - URDragonMenu.SLOT_SIDE,
@@ -198,7 +198,7 @@ public class URDragonScreen<T extends AbstractContainerMenu> extends AbstractCon
 
     protected void extractArmor(GuiGraphicsExtractor context, int x, int y) {
         if (entity.getInventory().hasHelmet) context.blit( //head
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TEXTURE,
                 x + 7 + URDragonMenu.SLOT_SIDE + URDragonMenu.ENTITY_WINDOW_SIDE,
                 y + 35 -  URDragonMenu.SLOT_SIDE,
@@ -209,7 +209,7 @@ public class URDragonScreen<T extends AbstractContainerMenu> extends AbstractCon
                 256, 256
         );
         if (entity.getInventory().hasChestplate) context.blit( //body
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TEXTURE,
                 x + 7 + URDragonMenu.SLOT_SIDE + URDragonMenu.ENTITY_WINDOW_SIDE,
                 y + 35,  URDragonMenu.SLOT_SIDE * 2,
@@ -219,7 +219,7 @@ public class URDragonScreen<T extends AbstractContainerMenu> extends AbstractCon
                 256, 256
         );
         if (entity.getInventory().hasTailArmor) context.blit( //tail
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TEXTURE,
                 x + 7 + URDragonMenu.SLOT_SIDE + URDragonMenu.ENTITY_WINDOW_SIDE,
                 y + 35 +  URDragonMenu.SLOT_SIDE,
@@ -232,11 +232,11 @@ public class URDragonScreen<T extends AbstractContainerMenu> extends AbstractCon
 
     }
 
-    private void extractEntity(GuiGraphicsExtractor context, int x1, int y1, int x2, int y2, float mouseX, float mouseY, LivingEntity entity) {
+    private void extractEntity(GuiGraphicsExtractor context, int x1, int y1, int x2, int y2, LivingEntity entity) {
         float centerX = (x1 + x2) / 2f;
         float centerY = (y1 + y2) / 2f;
-        float dx = (float)Math.atan((centerX - mouseX) / 40f);
-        float dy = (float) Math.atan((centerY - mouseY) / 40f);
+        float dx = (float)Math.atan((centerX - context.mouseX()) / 40f);
+        float dy = (float) Math.atan((centerY - context.mouseY()) / 40f);
         float tickDelta = RenderUtil.getTickDelta(false);
 
         context.enableScissor(x1, y1, x2, y2);
@@ -261,7 +261,7 @@ public class URDragonScreen<T extends AbstractContainerMenu> extends AbstractCon
         int size = entity.getInventory().storageSize.getSize()/3;
         int offset = entity.getInventory().hasHelmet || entity.getInventory().hasChestplate || entity.getInventory().hasTailArmor ? 2 : 1;
         context.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TEXTURE,
                 x + 7 + URDragonMenu.ENTITY_WINDOW_SIDE + URDragonMenu.SLOT_SIDE * offset,
                 y + 17,
@@ -276,7 +276,7 @@ public class URDragonScreen<T extends AbstractContainerMenu> extends AbstractCon
     protected void extractBanner(GuiGraphicsExtractor context, int x, int y) {
         if (entity.getInventory().hasSaddle)
             context.blit( //banner
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     TEXTURE,
                     x + 7,
                     y + 35,

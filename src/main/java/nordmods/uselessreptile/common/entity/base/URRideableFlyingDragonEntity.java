@@ -8,7 +8,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -186,7 +185,7 @@ public abstract class URRideableFlyingDragonEntity<T extends URRideableFlyingDra
             if (!(isJumpPressed() || isDownPressed()) && currentVerticalSpeed != 0) verticalSpeed = currentVerticalSpeed * -0.5F;
 
             float accelerationModifier = getAccelerationModifier();
-            return new Vec3(0, verticalSpeed * Mth.clamp(accelerationModifier, 0.25, 1.5), flyingSpeed * accelerationModifier * 2.5F);
+            return new Vec3(0, verticalSpeed * Math.clamp(accelerationModifier, 0.25, 1.5), flyingSpeed * accelerationModifier * 2.5F);
         }
     }
 

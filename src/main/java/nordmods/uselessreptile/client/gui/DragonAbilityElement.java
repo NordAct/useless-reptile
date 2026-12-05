@@ -1,15 +1,14 @@
 package nordmods.uselessreptile.client.gui;
 
+import dev.isxander.yacl3.gui.utils.GuiUtils;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import nordmods.uselessreptile.client.config.URClientConfig;
 import nordmods.uselessreptile.client.init.URKeyMappings;
-import nordmods.uselessreptile.common.dragon_ability.type.NoopAbility;
 import nordmods.uselessreptile.common.dragon_ability.holder.DragonAbilityHolder;
+import nordmods.uselessreptile.common.dragon_ability.type.NoopAbility;
 import nordmods.uselessreptile.common.entity.base.URRideableDragonEntity;
 import org.jspecify.annotations.NonNull;
 
@@ -17,7 +16,7 @@ public class DragonAbilityElement implements HudElement {
     private static final int ICON_SIZE = 22;
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker deltaTracker) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if (Minecraft.getInstance().player == null ||
                 !(Minecraft.getInstance().player.getVehicle() instanceof URRideableDragonEntity<?> dragon && dragon.getOwner() == Minecraft.getInstance().player && dragon.getControllingPassenger() == Minecraft.getInstance().player)) return;
 
@@ -46,7 +45,7 @@ public class DragonAbilityElement implements HudElement {
             int baseXOffset = graphics.guiWidth() / 2 + xOffset;
             int baseYOffset = graphics.guiHeight() + yOffset;
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiUtils.guiTexturedPipeline(),
                     icon,
                     baseXOffset - ICON_SIZE,
                     baseYOffset - ICON_SIZE,
