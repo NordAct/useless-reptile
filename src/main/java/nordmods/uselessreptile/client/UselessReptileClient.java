@@ -18,7 +18,6 @@ public class UselessReptileClient implements ClientModInitializer {
         URAtlases.init();
         URClientConfig.init();
         URRenderers.init();
-        URGuiPipeline.init();
         URKeyMappings.init();
         URClientPayloadHandlers.init();
         URHudElements.init();

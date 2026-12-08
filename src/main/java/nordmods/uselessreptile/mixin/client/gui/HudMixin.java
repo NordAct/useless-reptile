@@ -7,12 +7,12 @@ import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import nordmods.uselessreptile.client.config.URClientConfig;
-import nordmods.uselessreptile.client.init.URGuiPipeline;
 import nordmods.uselessreptile.common.entity.base.URRideableDragonEntity;
 import nordmods.uselessreptile.common.init.URMobEffects;
 import org.spongepowered.asm.mixin.Final;
@@ -72,7 +72,7 @@ public abstract class HudMixin {
         float g = 0.82f * strength;
         float b = 0.9f * strength;
         int color = ARGB.colorFromFloat(1.0F, r, g, b);
-        context.blit(URGuiPipeline.GUI_SHOCK_OVERLAY, Hud.NAUSEA_LOCATION, 0, 0, 0, 0, width, height, width, height, color);
+        context.blit(GuiPipeline.NAUSEA_OVERLAY, Hud.NAUSEA_LOCATION, 0, 0, 0, 0, width, height, width, height, color);
 
         context.pose().popMatrix();
     }
